@@ -1,0 +1,525 @@
+{
+ "meta": {
+  "chestpress": [
+   "Chest press",
+   "chest",
+   "Chest, front shoulders, triceps"
+  ],
+  "inclinepress": [
+   "Incline press",
+   "chest",
+   "Upper chest, front shoulders"
+  ],
+  "pecdeck": [
+   "Pec deck",
+   "chest",
+   "Chest"
+  ],
+  "cablefly": [
+   "Cable fly",
+   "chest",
+   "Chest, front shoulders"
+  ],
+  "dipmachine": [
+   "Dip machine",
+   "triceps",
+   "Triceps, lower chest"
+  ],
+  "shoulderpress": [
+   "Shoulder press",
+   "shoulders",
+   "Front shoulders, triceps"
+  ],
+  "cablelat": [
+   "Lateral raise",
+   "sidedelt",
+   "Side shoulders"
+  ],
+  "latraisem": [
+   "Lateral raise machine",
+   "sidedelt",
+   "Side shoulders"
+  ],
+  "pushdown": [
+   "Rope pushdown",
+   "triceps",
+   "Triceps"
+  ],
+  "ohext": [
+   "Overhead extension",
+   "triceps",
+   "Triceps (long head)"
+  ],
+  "pulldown": [
+   "Lat pulldown",
+   "lats",
+   "Lats, biceps"
+  ],
+  "cgpulldown": [
+   "Close-grip pulldown",
+   "lats",
+   "Lats, biceps"
+  ],
+  "straightarm": [
+   "Straight-arm pulldown",
+   "lats",
+   "Lats"
+  ],
+  "cablerow": [
+   "Cable row",
+   "midback",
+   "Mid back, lats, biceps"
+  ],
+  "machinerow": [
+   "Chest-supported row",
+   "midback",
+   "Mid back, lats, rear shoulders"
+  ],
+  "highrow": [
+   "High row",
+   "midback",
+   "Upper back, lats"
+  ],
+  "facepull": [
+   "Face pull",
+   "reardelt",
+   "Rear shoulders, upper back"
+  ],
+  "revpec": [
+   "Reverse pec deck",
+   "reardelt",
+   "Rear shoulders, upper back"
+  ],
+  "preacher": [
+   "Preacher curl",
+   "biceps",
+   "Biceps"
+  ],
+  "ropehammer": [
+   "Hammer curl",
+   "biceps",
+   "Biceps, forearms"
+  ],
+  "cablecurl": [
+   "Cable curl",
+   "biceps",
+   "Biceps"
+  ],
+  "legpress": [
+   "Leg press",
+   "quads",
+   "Quads, glutes"
+  ],
+  "hacksquat": [
+   "Hack squat",
+   "quads",
+   "Quads, glutes"
+  ],
+  "legext": [
+   "Leg extension",
+   "quadiso",
+   "Quads"
+  ],
+  "legcurl": [
+   "Lying leg curl",
+   "hams",
+   "Hamstrings"
+  ],
+  "seatcurl": [
+   "Seated leg curl",
+   "hams",
+   "Hamstrings"
+  ],
+  "calf": [
+   "Standing calf",
+   "calves",
+   "Calves"
+  ],
+  "seatcalf": [
+   "Seated calf",
+   "calves",
+   "Calves (soleus)"
+  ],
+  "captain": [
+   "Knee raise",
+   "core",
+   "Abs, hip flexors"
+  ],
+  "cablecrunch": [
+   "Cable crunch",
+   "core",
+   "Abs"
+  ],
+  "backext": [
+   "Back extension",
+   "lowerback",
+   "Lower back, glutes, hamstrings"
+  ]
+ },
+ "swaps": {
+  "chest": [
+   "chestpress",
+   "inclinepress",
+   "pecdeck",
+   "cablefly",
+   "dipmachine"
+  ],
+  "shoulders": [
+   "shoulderpress",
+   "inclinepress",
+   "latraisem",
+   "cablelat"
+  ],
+  "sidedelt": [
+   "cablelat",
+   "latraisem",
+   "shoulderpress"
+  ],
+  "triceps": [
+   "pushdown",
+   "ohext",
+   "dipmachine"
+  ],
+  "lats": [
+   "pulldown",
+   "cgpulldown",
+   "straightarm",
+   "highrow"
+  ],
+  "midback": [
+   "cablerow",
+   "machinerow",
+   "highrow",
+   "cgpulldown"
+  ],
+  "reardelt": [
+   "facepull",
+   "revpec",
+   "highrow"
+  ],
+  "biceps": [
+   "preacher",
+   "cablecurl",
+   "ropehammer"
+  ],
+  "quads": [
+   "legpress",
+   "hacksquat",
+   "legext"
+  ],
+  "quadiso": [
+   "legext",
+   "legpress",
+   "hacksquat"
+  ],
+  "hams": [
+   "legcurl",
+   "seatcurl",
+   "backext"
+  ],
+  "calves": [
+   "calf",
+   "seatcalf",
+   "legpress"
+  ],
+  "core": [
+   "captain",
+   "cablecrunch",
+   "backext"
+  ],
+  "lowerback": [
+   "backext",
+   "seatcurl",
+   "legcurl"
+  ]
+ },
+ "days": [
+  [
+   "1",
+   "Push A",
+   "push",
+   "Chest, shoulders, triceps"
+  ],
+  [
+   "2",
+   "Pull A",
+   "pull",
+   "Back, biceps"
+  ],
+  [
+   "3",
+   "Legs A",
+   "legs",
+   "Quads, hamstrings, calves"
+  ],
+  [
+   "4",
+   "Push B",
+   "push",
+   "Upper chest, shoulders, triceps"
+  ],
+  [
+   "5",
+   "Pull B",
+   "pull",
+   "Back thickness, rear delts, biceps"
+  ],
+  [
+   "6",
+   "Legs B",
+   "legs",
+   "Quads, hamstrings, glutes, core"
+  ],
+  [
+   "7",
+   "Rest day",
+   "rest",
+   "Walk, eat, sleep"
+  ]
+ ],
+ "program": {
+  "1": [
+   [
+    "chestpress",
+    4,
+    8,
+    10,
+    120
+   ],
+   [
+    "shoulderpress",
+    3,
+    8,
+    10,
+    120
+   ],
+   [
+    "pecdeck",
+    3,
+    12,
+    15,
+    60
+   ],
+   [
+    "cablelat",
+    3,
+    12,
+    15,
+    60
+   ],
+   [
+    "pushdown",
+    3,
+    10,
+    12,
+    60
+   ],
+   [
+    "ohext",
+    2,
+    12,
+    15,
+    60
+   ]
+  ],
+  "2": [
+   [
+    "pulldown",
+    4,
+    8,
+    10,
+    120
+   ],
+   [
+    "cablerow",
+    3,
+    10,
+    12,
+    90
+   ],
+   [
+    "straightarm",
+    2,
+    12,
+    15,
+    60
+   ],
+   [
+    "facepull",
+    3,
+    12,
+    15,
+    60
+   ],
+   [
+    "preacher",
+    3,
+    10,
+    12,
+    60
+   ],
+   [
+    "ropehammer",
+    2,
+    10,
+    12,
+    60
+   ]
+  ],
+  "3": [
+   [
+    "legpress",
+    4,
+    10,
+    12,
+    120
+   ],
+   [
+    "legext",
+    3,
+    12,
+    15,
+    60
+   ],
+   [
+    "legcurl",
+    3,
+    10,
+    12,
+    60
+   ],
+   [
+    "calf",
+    4,
+    10,
+    15,
+    60
+   ],
+   [
+    "captain",
+    3,
+    10,
+    15,
+    60
+   ]
+  ],
+  "4": [
+   [
+    "inclinepress",
+    4,
+    8,
+    10,
+    120
+   ],
+   [
+    "latraisem",
+    3,
+    12,
+    15,
+    60
+   ],
+   [
+    "cablefly",
+    3,
+    12,
+    15,
+    60
+   ],
+   [
+    "shoulderpress",
+    3,
+    8,
+    10,
+    120
+   ],
+   [
+    "dipmachine",
+    3,
+    8,
+    12,
+    90
+   ]
+  ],
+  "5": [
+   [
+    "cgpulldown",
+    4,
+    8,
+    10,
+    120
+   ],
+   [
+    "machinerow",
+    4,
+    8,
+    12,
+    120
+   ],
+   [
+    "highrow",
+    3,
+    10,
+    12,
+    60
+   ],
+   [
+    "revpec",
+    3,
+    12,
+    15,
+    60
+   ],
+   [
+    "cablecurl",
+    3,
+    10,
+    12,
+    60
+   ]
+  ],
+  "6": [
+   [
+    "hacksquat",
+    3,
+    8,
+    10,
+    120
+   ],
+   [
+    "seatcurl",
+    3,
+    10,
+    12,
+    60
+   ],
+   [
+    "legext",
+    3,
+    12,
+    15,
+    60
+   ],
+   [
+    "backext",
+    3,
+    10,
+    12,
+    60
+   ],
+   [
+    "seatcalf",
+    4,
+    12,
+    15,
+    60
+   ],
+   [
+    "cablecrunch",
+    3,
+    12,
+    15,
+    60
+   ]
+  ]
+ }
+}
