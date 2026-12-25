@@ -11,7 +11,7 @@ const lift = $('.lift');
 if (lift) {
   const parts = $$('.plate', lift).map(el => ({ el, k: ((+el.dataset.x - 54) / 21) ** 2, y: 0, v: 0 }));
   let y = 0, v = 0, reps = 0, kg = 25, mine = false, seen = true, raf = 0, last = 0;
-  const n = $('.tally b'), msg = $('.tally span'), extra = $$('.extra', lift);
+  const n = $('.tally b'), msg = $('.tally > span'), extra = $$('.extra', lift);
   const frame = now => {
     const dt = Math.min(.032, (now - last) / 1000 || .016); last = now; let busy = 0;
     for (let s = 0; s < 4; s++) { const h = dt / 4; v += (-190 * y - 13 * v) * h; y += v * h;
@@ -26,19 +26,23 @@ if (lift) {
     n.textContent = reps; };
   lift.addEventListener('click', () => { mine = true; rep(); });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(lift);
-  if (!calm) setInterval(() => { if (!mine && seen && !document.hidden) push(95); }, 1400);
+  // A few reps to show it moves, then it stays still until you tap
+  if (!calm) { let demo = 0; const id = setInterval(() => { if (mine || ++demo > 4) clearInterval(id); else if (seen && !document.hidden) push(95); }, 1400); }
 }
 
 // Scroll stage: scenes sit exactly on top of each other, and scrolling wipes from one to the next
 const stage = $('.stage');
 if (stage && !calm) {
-  const sc = $$('.scene', stage); let cur = 0, raf = 0;
-  const target = () => { const r = stage.getBoundingClientRect(); return cl(-r.top / (r.height - innerHeight)) * (sc.length - 1); };
+  const sc = $$('.scene', stage), top = () => $('.nav').offsetHeight; let cur = 0, raf = 0;
+  const target = () => { const r = stage.getBoundingClientRect(); return cl((top() - r.top) / (r.height - innerHeight + top())) * (sc.length - 1); };
   const paint = () => { const t = target(); cur += (t - cur) * .16; if (Math.abs(t - cur) < .001) cur = t;
     sc.forEach((el, i) => { const raw = cl((cur - (i - 1) - .28) / .6), p = raw * raw * (3 - 2 * raw); // dwell on each scene, wipe between
       if (i) el.style.clipPath = `inset(${((1 - p) * 100).toFixed(2)}% 0 0 0)`; el.style.visibility = i && !p ? 'hidden' : 'visible';
-      const m = $('.mk', el); m.style.transform = `translateY(${((innerWidth < 821 ? -10 : -26) * Math.sin(Math.PI * (cur % 1))).toFixed(1)}px)`; });
+      const m = $('.mk', el); m.style.transform = `translateY(${((innerWidth < 821 ? -8 : -16) * Math.sin(Math.PI * (cur % 1))).toFixed(1)}px)`; });
+    dots.forEach((d, i) => i === Math.round(cur) ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'));
     raf = cur === t ? 0 : requestAnimationFrame(paint); };
+  const dots = $$('.dots button', stage);
+  dots.forEach((d, i) => d.addEventListener('click', () => { const r = stage.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - top() + i / (sc.length - 1) * (r.height - innerHeight + top()), behavior: 'smooth' }); }));
   const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
   addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); cur = target(); paint();
 }
@@ -68,11 +72,27 @@ const form = $('#calc');
 if (form) {
   const run = () => { const f = new FormData(form), num = k => parseFloat(f.get(k)), o = $('#out'), sets = f.getAll('r').map(parseFloat);
     const v = { kg: num('kg'), step: num('step'), lo: num('lo'), hi: num('hi'), sets, rir: f.get('rir'), toughBefore: f.has('tough') };
-    if ([v.kg, v.step, v.lo, v.hi, ...sets].some(x => !(x >= 0)) || v.hi < v.lo) { $('b', o).textContent = '–'; $('p', o).textContent = 'Fill in every box. The low end of the range can’t be above the high end.'; return; }
-    const r = next(v); $('b', o).textContent = fmt(r.kg); $('p', o).textContent = r.why; o.style.setProperty('--c', { up: 'var(--ember)', stay: 'var(--legs)', down: 'var(--pull)' }[r.kind]);
+    if ([v.kg, v.step, v.lo, v.hi, ...sets].some(x => !(x >= 0)) || v.hi < v.lo) { $('b i', o).textContent = '–'; $('p', o).textContent = 'Fill in every box. The low end of the range can’t be above the high end.'; return; }
+    const r = next(v); $('b i', o).textContent = fmt(r.kg); $('p', o).textContent = r.why; o.style.setProperty('--c', { up: 'var(--ember)', stay: 'var(--legs)', down: 'var(--pull)' }[r.kind]);
     if (!calm) $('b', o).animate([{ transform: 'translateY(-14px)' }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,1.6,.4,1)' }); };
   form.addEventListener('input', run); form.addEventListener('submit', e => e.preventDefault()); run();
 }
 
 // Form videos load from YouTube only after a click
 $$('button.yt').forEach(b => b.addEventListener('click', () => { const f = document.createElement('iframe'); f.className = 'yt'; f.title = b.dataset.t; f.allow = 'autoplay; encrypted-media; fullscreen'; f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1&rel=0`; b.replaceWith(f); f.focus(); }));
+
+// Tour: our own play button first, the browser's controls once it's playing
+const vid = $('.tour video');
+if (vid) { vid.controls = false; const b = document.createElement('button'); b.type = 'button'; b.className = 'play'; b.innerHTML = '<i></i>'; b.setAttribute('aria-label', 'Play the tour, 98 seconds'); vid.after(b);
+  b.addEventListener('click', () => { b.remove(); vid.controls = true; vid.play(); vid.focus({ preventScroll: true }); }); }
+
+// The phone menu closes after a choice, a tap elsewhere or Escape
+const menu = $('.menu');
+document.addEventListener('click', e => { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+
+// Feature groups fold up on phones
+const small = matchMedia('(max-width: 820px)'), fold = () => $$('.grp').forEach((g, i) => { g.open = !small.matches || i === 0; }); fold(); small.addEventListener('change', fold);
+
+// An APK is no use on a computer or an iPhone, so there the hero button leads to the QR code and install notes instead
+if (!/Android/i.test(navigator.userAgent)) $$('[data-get]').forEach(a => { a.href = '#get'; });

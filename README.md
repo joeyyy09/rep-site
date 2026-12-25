@@ -11,7 +11,7 @@ python3 -m http.server 8090 -d dist
 
 ## Deploy on Vercel
 
-Import this repo and press Deploy: `vercel.json` has the settings. The site picks up its production domain for canonical links and the sitemap. To set the address yourself, add a `SITE_URL` environment variable and redeploy.
+Import this repo and press Deploy: `vercel.json` has the settings. Canonical links, link previews and the sitemap use `DOMAIN` in `build.py`: change it if the site moves, or set a `SITE_URL` environment variable.
 
 ## Files
 
